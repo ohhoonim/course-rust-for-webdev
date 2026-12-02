@@ -13,10 +13,6 @@ fn Skeleton() -> impl IntoView {
     }
 }
 
-/// Explains the `post list` step in this lesson.
-///
-/// What it does: renders the `PostList` component for one focused part of the lesson UI.
-/// Why it matters: Keeping this UI section isolated makes the signal, context, action, or routing pattern easier to study.
 #[component]
 pub fn PostList() -> impl IntoView {
     let posts = LocalResource::new(fetch_posts);
