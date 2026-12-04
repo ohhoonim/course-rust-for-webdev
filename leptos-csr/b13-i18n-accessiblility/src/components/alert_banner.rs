@@ -7,7 +7,6 @@ pub fn AlertBanner() -> impl IntoView {
     let lang = use_lang();
     let saved = RwSignal::new(false);
 
-    // A new language starts a fresh state, so the old message is never read out again.
     Effect::new(move |_| {
         lang.get();
         saved.set(false);
