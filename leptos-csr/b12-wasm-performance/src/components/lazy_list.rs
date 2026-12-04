@@ -10,7 +10,6 @@ pub fn LazyList() -> impl IntoView {
             <button on:click=move |_| visible.update(|value| *value = (*value + 30).min(200))>"Reveal more"</button>
             <p>{move || format!("rows in the page: {}", visible.get())}</p>
             <div class="long-list">
-                // The key is the row number, so revealing more rows adds new rows and keeps the existing ones.
                 <For
                     each=move || { (1..=visible.get()).collect::<Vec<_>>() }
                     key=|item| *item

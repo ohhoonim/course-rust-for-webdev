@@ -7,8 +7,6 @@ pub fn BatchingBenchmark() -> impl IntoView {
     let c = RwSignal::new(0_i32);
     let unbatched = RwSignal::new(0.0_f64);
     let batched = RwSignal::new(0.0_f64);
-    // Counts how often an effect that reads all three signals runs. This is the honest measure:
-    // the bars below are smaller than the browser's timer precision, so treat them as noise.
     let effect_runs = RwSignal::new(0_u32);
     Effect::new(move |_| {
         let _ = (a.get(), b.get(), c.get());

@@ -16,8 +16,6 @@ pub fn MemoBenchmark() -> impl IntoView {
         RAW_FIB_CALLS.fetch_add(1, Ordering::Relaxed);
         fib(input.get())
     };
-    // The call counters are plain atomics, which are not reactive. Copy them into a signal after each
-    // input change (once the page has updated) so the numbers on screen stay current.
     let counts = RwSignal::new((0_usize, 0_usize));
     Effect::new(move |_| {
         input.track();
