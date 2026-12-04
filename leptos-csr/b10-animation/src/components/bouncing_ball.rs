@@ -7,8 +7,6 @@ pub fn BouncingBall() -> impl IntoView {
     let y = RwSignal::new(0.0_f64);
     let velocity = RwSignal::new(0.0_f64);
 
-    // Keep the timer in a local store and drop it when the component goes away. With `.forget()` the
-    // timer would run forever, and mounting this component again would start a second one.
     let timer = StoredValue::new_local(Some(Interval::new(16, move || {
         if !running.get_untracked() {
             return;

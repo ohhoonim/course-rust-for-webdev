@@ -7,8 +7,6 @@ use leptos::prelude::*;
 pub fn AnimatedCounter() -> impl IntoView {
     let target = RwSignal::new(0.0_f64);
     let display = RwSignal::new(0.0_f64);
-    // Each animation gets a number. An older loop stops as soon as a newer one starts,
-    // so two loops never fight over `display`.
     let latest_run = RwSignal::new(0_u32);
     let animate_to = move |next: f64| {
         target.set(next);

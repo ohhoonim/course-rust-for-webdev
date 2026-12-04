@@ -8,9 +8,6 @@ pub fn StaggeredList() -> impl IntoView {
         <section class="panel">
             <h2>"StaggeredList"</h2>
             <button on:click=move |_| run.update(|value| *value += 1)>"Replay"</button>
-            // A CSS animation only restarts on a brand new element. A closure that returns the same view shape
-            // is patched in place, so use a keyed list whose key changes on every replay: the old list is
-            // removed and a new one is created.
             <For
                 each=move || vec![run.get()]
                 key=|replay| *replay

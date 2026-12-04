@@ -21,7 +21,6 @@ pub fn FadeInOut() -> impl IntoView {
                     })
                     .forget();
                 } else {
-                    // Mount first at opacity zero, then fade in on the next frames.
                     mounted.set(true);
                     Timeout::new(30, move || {
                         if generation.try_get_untracked() == Some(current) {
