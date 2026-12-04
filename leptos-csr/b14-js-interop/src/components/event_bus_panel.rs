@@ -5,7 +5,6 @@ use leptos::prelude::*;
 pub fn EventBusPanel() -> impl IntoView {
     let received = RwSignal::new(0_u32);
 
-    // Owned by this component: when the component is removed, the listener is dropped and unregistered.
     let _listener: StoredValue<Option<EventListener>, LocalStorage> =
         StoredValue::new_local(web_sys::window().map(|window| {
             EventListener::new(&window, "lesson-event", move |_| {
