@@ -46,6 +46,7 @@
     - [Async와 Resource](./leptos-imediate/chapter_06.md)
     - [State Management](./leptos-imediate/chapter_07.md)
     - [Styling](./leptos-imediate/chapter_08.md)
+        - [Stylance](./leptos-imediate/Stylance.md)
     - [Animation](./leptos-imediate/chapter_09.md)
     - [Testing](./leptos-imediate/chapter_10.md)
     - [WASM performance](./leptos-imediate/chapter_11.md)
