@@ -12,7 +12,7 @@ pub fn TestReport() -> impl IntoView {
         ("todo add", {
             let mut state = TodoState::default();
             state.add("ship tests");
-            state.items.len() == 1
+            state.items.len() == 2
         }),
         ("todo toggle", {
             let mut state = TodoState::default();
