@@ -10,10 +10,15 @@
 
 ## 상황
 
+- 연습용 cargo workspace를 만들기. (practice-leptos-csr) 
+    - workspace.dependencies 추가하기
+    - 'components' crate 추가하기
 - variant 적용이 가능한 버튼 컴포넌트
 - variant 버튼을 유형별로 보여주는 Card 컴포넌트 
 
 ## 힌트
+
+### Button
 
 ```rust
 pub enum ButtonVariant {
@@ -21,6 +26,56 @@ pub enum ButtonVariant {
     Secondary,
     Danger,
     Ghost,
+}
+
+let (bg, text_color) = match &variant {
+    ButtonVariant::Primary => ("#1d4ed8", "white"),
+    ButtonVariant::Secondary => ("#6b7280", "white"),
+    ButtonVariant::Danger => ("#dc2626", "white"),
+    ButtonVariant::Ghost => ("transparent", "#374151"),
+};
+
+```
+
+### Card
+
+```html
+<div class="card">
+    <div class="heading">
+        <h3>{title}</h3>
+        {subtitle.map(|s| view! { <p>{s}</p> })}
+    </div>
+    <div class="section">{children()}</div>
+</div>
+```
+
+```css
+/* card */
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.card .heading {
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.card .heading h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+}
+
+.card .heading p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+.card .section {
+  padding: 16px;
 }
 ```
 
