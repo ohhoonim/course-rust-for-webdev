@@ -10,6 +10,7 @@
 
 ## 상황
 
+- 컴포넌트 작성시 모듈을 분리할 것.
 - Counter 컴포넌트: 하나의 버튼으로 카운트 값을 1 증가와 2배 증가시키는 라벨을 출력하는 counter 컴포넌트. couunt 값이 바뀌면 devtool console에 로그를 출력한다. 
 - Word Counter: textarea에 입력된 값을 실시간으로 단어수, 문자수, 중복제외 단어수를 표시하는 Word Counter 컴포넌트. 단어는 공백으로 구분한다.
 
@@ -20,11 +21,17 @@
 leptos::logging::log!("{}", "hello");
 
 // leptos에서 input event 사용
-<textarea
-    placeholder="텍스트를 입력하세요..."
-    prop:value=text
-    on:input:target=move |event| set_text.set(event.target().value())
-/></text>
+<section>
+    <h3>"단어 계수기 - multiple memos from one signal"</h3>
+    <textarea
+        placeholder="텍스트를 입력하세요..."
+        prop:value=text
+        on:input:target=move |event| set_text.set(event.target().value())
+    />
+    <p>"Words: " <strong>{word_count}</strong>
+        " | Chars: " <strong>{char_count}</strong>
+        " | Unique words: " <strong>{unique_words}</strong></p>
+</section>
 ```
 
 ### prop(property)과 attr(attribute) 구분하기
@@ -46,12 +53,63 @@ signal() 함수를 통해 생성하며, 값을 읽는 Getter(ReadSignal)와 값�
 let (count, set_count) = signal(0);
 ```
 
-- **파생 시그널(Derived Signal)**: 기존 시그널(Signal)의 값을 읽어 가공하거나 계산한 결과를 반환하는 일반 클로저. (시그널을 이용하는 클로저)
+- **파생 시그널(Derived Signal)**: 기존 시그널(Signal)의 **값을 읽어서(get(), read())** 가공하거나 계산한 결과를 반환하는 일반 클로저. (시그널을 이용하는 클로저)
 
 ### Memo와 파생 시그널(derived signal)과의 차이
 
 - 파생 시그널 (move || count.get() * 2): 읽을 때마다 매번 계산이 실행된다. 가벼운 연산에 적합. 
-- Memo (Memo::new(...)): 의존성이 바뀔 때 딱 한 번만 계산하고 결과를 저장. 무거운 연산이나, 여러 곳에서 동시에 참조하는 값, 또는 결과가 같을 때 렌더링을 막고 싶을 때 사용.
+- Memo (Memo::new(...)): 의존성이 바뀔 때 딱 한 번만 계산하고 결과를 저장. **무거운 연산**이나, 여러 곳에서 동시에 참조하는 값, 또는 **결과가 같을 때 렌더링을 막고 싶을 때** 사용.
+
+```rust
+let filtered = Memo::new(move |_| {
+    items.get()
+        .into_iter()
+        .filter(...)
+        .collect::<Vec<_>>()
+});
+```
+이런 경우라면 Memo가 유리. 
+
+#### Memo에서 인자를 받는 이유
+
+Memo 계산 함수는 이전 계산값(previous value) 을 받을 수 있습니다.
+
+```rust
+// Memo 시그니처
+Memo::new(
+    move |prev: Option<&T>| -> T {
+        ...
+    }
+)
+```
+
+> (참고) 카테고리 이론<br/>
+> Functor: 값을 담은 컨텍스트의 구조는 유지한 채 내부의 값에 함수를 적용할 수 있는 대상이다.<br/>
+> Monad: 값을 담은 컨텍스트에서 나온 결과도 같은 컨텍스트일 때, 그 계산을 자연스럽게 이어붙일 수 있는 Functor이다.
+
+> Rust는 C++ 계열 문법을 가지고 있지만, 타입 시스템과 언어 설계 철학은 ML 계열의 영향을 강하게 받았다.
+> ML 계열 언어의 특징 
+> 
+> - 강력한 타입 추론 (Type Inference): 
+> 타입을 명시하지 않아도 컴파일러가 대부분의 타입을 추론한다.
+> 
+> - 대수적 데이터 타입 (Algebraic Data Types, ADT): 
+> 여러 형태의 데이터를 하나의 타입으로 안전하게 표현할 수 있다.  Rust의 enum이 대표적인 예이다.
+> 
+> - 패턴 매칭 (Pattern Matching): 
+> 데이터 구조를 분해하면서 분기 처리할 수 있다.  Rust의 match가 여기에 해당한다.
+> 
+> - 불변성 우선 (Immutability by Default): 
+> 변수는 기본적으로 변경 불가능하며, 변경 가능함을 명시해야 한다.  Rust의 let / let mut가 이 철학을 따른다.
+> 
+> - 함수 일급 시민 (First-class Functions): 
+> 함수를 값처럼 저장하고 전달하며 반환할 수 있다.  map, filter, fold 같은 고차 함수를 적극 활용한다.
+> 
+> - 타입 중심 설계 (Type-driven Design): 
+> 프로그램의 상태와 규칙을 타입으로 표현하여 런타임 오류를 컴파일 시점에 방지한다.  Option<T>, Result<T, E>가 대표적이다.
+> 
+> - Null 대신 Option 사용: 
+> 값의 부재를 null이 아닌 타입으로 표현한다.  Some(T) 또는 None으로 처리하여 Null Pointer 문제를 줄인다.
 
 ### Effects
 
