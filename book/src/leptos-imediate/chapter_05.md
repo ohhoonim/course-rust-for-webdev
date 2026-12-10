@@ -256,6 +256,187 @@ fn ContactInfoRoutes() -> impl MatchNestedRoutes + Clone {
 }
 ```
 
+### 라우트 스플릿팅 (아키텍처와 WASM 최적화)
+
+```rust
+use leptos::prelude::*;
+use leptos_router::{lazy_route, LazyRoute};
+
+// todo model
+
+#[derive(Debug, Clone)]
+pub struct Todo {
+    pub id: u32,
+    pub title: String,
+}
+
+impl Todo {
+    pub fn init_todos() -> Vec<Todo> {
+        vec![
+            Todo {
+                id: 1,
+                title: "Rust 공부하기".to_string(),
+            },
+            Todo {
+                id: 2,
+                title: "Leptos 공부하기".to_string(),
+            },
+        ]
+    }
+}
+
+// todo management
+
+#[derive(Clone)]
+struct TodoList {
+    todos: RwSignal<Vec<Todo>>,
+}
+
+impl TodoList {
+    fn new() -> Self {
+        Self {
+            todos: RwSignal::new(Todo::init_todos()),
+        }
+    }
+
+    fn add(&self, todo: Todo) {
+        self.todos.update(|items| items.push(todo));
+    }
+
+    pub fn todos(&self) -> RwSignal<Vec<Todo>> {
+        self.todos
+    }
+}
+
+// Route
+// split: data(), view()
+
+#[derive(Debug, Clone)]
+struct TodoListRoute {
+    list: TodoList,
+}
+
+#[lazy_route]
+impl LazyRoute for TodoListRoute {
+
+    fn data() -> Self {
+        Self {
+            list: TodoList::new();
+        }
+    }
+
+    fn view(this: Self) -> AnyView {
+         let list = this.list;
+
+        let add_handle = Callback::new({
+            let list = list.clone();
+
+            move |todo: Todo| {
+                list.add(todo);
+            }
+        });
+
+        view! {
+            <div>
+                <h1>"할 일 관리"</h1>
+
+                <TodoForm add_handle=add_handle />
+
+                <TodoListView todos=list.todos() />
+            </div>
+        }
+        .into_any()
+    }
+}
+
+// todo form
+
+#[component]
+pub fn TodoForm(
+    add_handle: Callback<Todo>
+) -> impl IntoView {
+
+    let new_todo = Todo {
+        id: 3,
+        title: String::from("새로운 일"),
+    };
+    view!{
+        <input type="text" />
+        <button on:click=move |_| add_handle.run(new_todo.clone())>등록</button>
+    }
+}
+
+
+// list view
+
+#[component]
+pub fn TodoListView(
+    todos: RwSignal<Vec<Todo>>
+) -> impl IntoView {
+
+    view! {
+        <ul>
+            {move || {
+                todos.with(|items| {
+                    items.iter()
+                        .map(|todo| {
+                            view! {
+                                <li>
+                                    {format!("{} {}", todo.id, todo.title)}
+                                </li>
+                            }
+                        })
+                        .collect_view()
+                })
+            }}
+        </ul>
+    }
+}
+
+// 라우터 등록
+
+view! {
+    <Router>
+        <Routes fallback=|| "페이지를 찾을 수 없습니다.">
+            <Route
+                path=StaticSegment("todos")
+                view=Lazy::<TodoListRoute>::new()
+            />
+        </Routes>
+    </Router>
+}
+```
+#### 전체구조
+
+```
+TodoListRoute
+│
+├── data()
+│    └── TodoList::new()
+│         └── RwSignal<Vec<Todo>>
+│
+└── view()
+     │
+     ├── TodoForm
+     │    └── Callback<Todo>
+     │         └── TodoList::add()
+     │
+     └── TodoListView
+          └── TodoList::todos()
+```
+
+#### 역할 분리
+
+| 구성 요소 | 책임 |
+|---|---|
+| `Todo` | 개별 데이터 모델 |
+| `TodoList` | 데이터 상태와 관리 로직 |
+| `TodoListRoute` | 라우트 데이터 초기화와 화면 구성 |
+| `TodoForm` | Todo 입력 UI |
+| `TodoListView` | Todo 목록 표시 |
+
+---
+
 ### `use_params_map()`, `use_params()`
 
 웹 앱을 만들다 보면 /users/:id(파라미터)처럼 경로에 값을 넣거나, /search?q=Foo(쿼리)처럼 부가 정보를 전달해야 할 때가 있습니다.
