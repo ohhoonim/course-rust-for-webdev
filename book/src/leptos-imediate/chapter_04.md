@@ -2,27 +2,23 @@
 
 ## 목표
 
-- Events: DOM의 기본 발생 이벤트를 방지하는 `event.prevent_default();` 사용법을 안다.
-- Controlled inputs: 사용자가 입력한 겂이 on:input:target 에 반응하여 signal을 갱신하는 제어되는 흐름을 이해한다.
-- Validation: 입력값이 submit 되기전에 유효성 검사를 수행할 줄 안다.
+- Controlled Inputs: 제어되는 입력과 제어되지 않는 입력의 차이를 이해한다.
+- `bind:`를 사용하여 제어입력을 단순화 할 수 있다.
 
 ---
 
 ## 상황
 
-- text input값에 실시간으로 반응하는 컴포넌트
-    - 입력한 값의 문자 수를 캐치한다.
-    - 입력한 값을 preview 영역에 보여준다.
-- Login 입력값인 아이디, 패스워드를 submit 직전 유효성검사를 하는 컴포넌트
-    - 아이디: `@` 문자를 포함해야한다.
-    - 패스워드: 8개 이상의 문자를 입력해야다.
-    - 유효성 검사를 통과하지 않으면 각 입력폼 하단에 에러메시지를 표시한다.
-    - 유효성 검사를 통과하면 로그인 버튼 하단에 성공했음을 표시한다. 
+- 옵션을 선택하는 환경설정 컴포넌트: Preferences
+- 단계별 진행되는 컴포넌트: Multi-step Form
 
 ## 힌트
 
+### css
+
+다음의 style을 사용하십시오.
+
 ```css
-/* css가 필요하다면 다음을 활용하십시오.  */
 body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #17202a; }
 main { max-width: 900px; margin: 0 auto; padding: 32px 16px; }
 .panel { background: white; border: 1px solid #d9dee8; border-radius: 8px; padding: 18px; margin: 14px 0; }
@@ -39,6 +35,80 @@ fieldset label { display: block; }
 .progress { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
 .progress div { height: 100%; background: #1f6feb; transition: width 0.2s ease; }
 ```
+
+### Preferences
+
+```html
+<section class="panel">
+    <h2>Preferences</h2>
+    <div class="grid">
+        <fieldset>
+            <legend>Notifications</legend>
+            <label><input type="checkbox" checked/>Email</label>
+            <label><input type="checkbox" />SMS</label>
+            <label><input type="checkbox" />Product updates</label>
+        </fieldset>
+        <fieldset>
+            <legend>Density</legend>
+            <label><input type="radio" name="density" value="compact" />compact</label>
+            <label><input type="radio" name="density" value="comfortable" />comfortable</label>
+            <label><input type="radio" name="density" value="spacious" />spacious</label>
+        </fieldset>
+        <label>
+            Timezone
+            <select>
+                <option value="UTC">UTC</option>
+                <option value="Asia/Kolkata">Asia/Kolkata</option>
+                <option value="America/New_York">America/New_York</option>
+            </select>
+        </label>
+    </div>
+    <div class="summary">
+        Email: {}, SMS: {}, Product: {}, Density: {}, Timezone: {}
+    </div>
+</section>
+
+```
+
+
+### Multi-step
+
+```html
+<!-- section -->
+<section class="panel">
+    <h2>"Multi-step Form"</h2>
+    <div class="progress"><div style="width:{progress}"></div></div>
+
+    <!-- 여기에 스텝 stack 표시 -->
+
+</section>
+
+<!-- step1 view --> 
+<div class="stack">
+    <input placeholder="Name" />
+    <input placeholder="Email"/>
+    <button>Next</button>
+</div>
+
+<!-- step2 view --> 
+<div class="stack">
+    <input type="password" placeholder="Password" />
+    <input type="password" placeholder="Confirm password" /> 
+    <div class="row"><button>Back</button><button>Review</button></div>
+</div>
+
+<!-- final summary view --> 
+<div class="stack">
+    <p>Name: {} | Email: {}</p>
+    <p>Passwords match</p> <!-- 패스워드 미매치시 "Passwords do not match"--> 
+    <div class="row">
+        <button>Back</button>
+        <button>Submit</button>
+    </div>
+    <p class="success-text">Submitted</p> <!-- Submit 버튼 클릭후 나타나야함.-->
+</div>
+```
+
 
 ---
 
@@ -166,70 +236,112 @@ view! {
 
 ## 결과
 
-- Controlled Test Input
+- Preferences
 
 ```rust
 #[component]
-pub fn LiveTextInput() -> impl IntoView {
-    let text = RwSignal::new(String::new());
-    let chars = Memo::new(move |_| text.read().chars().count());
+pub fn PreferenceForm() -> impl IntoView {
+    let email = RwSignal::new(true);
+    let sms = RwSignal::new(false);
+    let product = RwSignal::new(true);
+    let density = RwSignal::new("comfortable".to_string());
+    let timezone = RwSignal::new("UTC".to_string());
 
     view! {
         <section class="panel">
-            <h2>"Controlled Text Input"</h2>
-            <input
-                placeholder="Type a preview"
-                prop:value=text
-                on:input:target=move |event| text.set(event.target().value())
-            />
-            <p>"Characters: " <strong>{chars}</strong></p>
-            <p class="preview">{move || if text.read().is_empty() { "Preview appears here".into() } else { text.get() }}</p>
+            <h2>"Preferences"</h2>
+            <div class="grid">
+                <fieldset>
+                    <legend>"Notifications"</legend>
+                    <label><input type="checkbox" prop:checked=email on:change:target=move |event| email.set(event.target().checked())/>" Email"</label>
+                    <label><input type="checkbox" prop:checked=sms on:change:target=move |event| sms.set(event.target().checked())/>" SMS"</label>
+                    <label><input type="checkbox" prop:checked=product on:change:target=move |event| product.set(event.target().checked())/>" Product updates"</label>
+                </fieldset>
+                <fieldset>
+                    <legend>"Density"</legend>
+                    {["compact", "comfortable", "spacious"].into_iter().map(|choice| view! {
+                        <label>
+                            <input
+                                type="radio"
+                                name="density"
+                                value=choice
+                                prop:checked=move || density.get() == choice
+                                on:change=move |_| density.set(choice.to_string())
+                            />
+                            {format!(" {choice}")}
+                        </label>
+                    }).collect_view()}
+                </fieldset>
+                <label>
+                    "Timezone"
+                    <select prop:value=timezone on:change:target=move |event| timezone.set(event.target().value())>
+                        <option value="UTC">"UTC"</option>
+                        <option value="Asia/Kolkata">"Asia/Kolkata"</option>
+                        <option value="America/New_York">"America/New_York"</option>
+                    </select>
+                </label>
+            </div>
+            <div class="summary">
+                {move || format!(
+                    "Email: {}, SMS: {}, Product: {}, Density: {}, Timezone: {}",
+                    email.get(),
+                    sms.get(),
+                    product.get(),
+                    density.get(),
+                    timezone.get()
+                )}
+            </div>
         </section>
     }
 }
 ```
 
-- Login Validation
+- Multi-step Form
 
 ```rust
-
 #[component]
-pub fn LoginForm() -> impl IntoView {
+pub fn MultiStepForm() -> impl IntoView {
+    let step = RwSignal::new(1_u8);
+    let name = RwSignal::new(String::new());
     let email = RwSignal::new(String::new());
     let password = RwSignal::new(String::new());
-    let email_error = RwSignal::new(String::new());
-    let password_error = RwSignal::new(String::new());
-    let success = RwSignal::new(String::new());
+    let confirm = RwSignal::new(String::new());
+    let submitted = RwSignal::new(false);
+    let progress = move || format!("{}%", (step.get() as u32 - 1) * 50);
 
     view! {
         <section class="panel">
-            <h2>"Login Validation"</h2>
-            <form class="stack" on:submit=move |event| {
-                event.prevent_default();
-                email_error.set(String::new());
-                password_error.set(String::new());
-                success.set(String::new());
-
-                let mut valid = true;
-                if !email.read().contains('@') {
-                    email_error.set("Email must contain @".into());
-                    valid = false;
-                }
-                if password.read().len() < 8 {
-                    password_error.set("Password must be at least 8 characters".into());
-                    valid = false;
-                }
-                if valid {
-                    success.set(format!("Logged in as {}", email.get()));
-                }
-            }>
-                <label>"Email" <input prop:value=email on:input:target=move |event| email.set(event.target().value())/></label>
-                <small class="error-text">{email_error}</small>
-                <label>"Password" <input type="password" prop:value=password on:input:target=move |event| password.set(event.target().value())/></label>
-                <small class="error-text">{password_error}</small>
-                <button type="submit">"Log in"</button>
-            </form>
-            <p class="success-text">{success}</p>
+            <h2>"Multi-step Form"</h2>
+            <div class="progress"><div style:width=progress></div></div>
+            {move || if step.get() == 1 {
+                view! {
+                    <div class="stack">
+                        <input placeholder="Name" prop:value=name on:input:target=move |event| name.set(event.target().value())/>
+                        <input placeholder="Email" prop:value=email on:input:target=move |event| email.set(event.target().value())/>
+                        <button on:click=move |_| step.set(2)>"Next"</button>
+                    </div>
+                }.into_any()
+            } else if step.get() == 2 {
+                view! {
+                    <div class="stack">
+                        <input type="password" placeholder="Password" prop:value=password on:input:target=move |event| password.set(event.target().value())/>
+                        <input type="password" placeholder="Confirm password" prop:value=confirm on:input:target=move |event| confirm.set(event.target().value())/>
+                        <div class="row"><button on:click=move |_| step.set(1)>"Back"</button><button on:click=move |_| step.set(3)>"Review"</button></div>
+                    </div>
+                }.into_any()
+            } else {
+                view! {
+                    <div class="stack">
+                        <p>{move || format!("Name: {} | Email: {}", name.get(), email.get())}</p>
+                        <p>{move || if password.get() == confirm.get() { "Passwords match" } else { "Passwords do not match" }}</p>
+                        <div class="row">
+                            <button on:click=move |_| step.set(2)>"Back"</button>
+                            <button on:click=move |_| submitted.set(true)>"Submit"</button>
+                        </div>
+                        <p class="success-text">{move || submitted.get().then_some("Submitted")}</p>
+                    </div>
+                }.into_any()
+            }}
         </section>
     }
 }
@@ -239,8 +351,6 @@ pub fn LoginForm() -> impl IntoView {
 
 ## 과제
 
-- 옵션을 선택하는 환경설정 컴포넌트: Preferences
-- 단계별 진행되는 컴포넌트: Multi-step Form
 - NodeRef를 활용한 검색 컴포넌트: Uncontrolled Search with NodeRef
 
 ## 과제 풀이
