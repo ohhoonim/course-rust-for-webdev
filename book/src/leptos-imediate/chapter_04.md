@@ -234,6 +234,205 @@ view! {
 
 ---
 
+### 체크박스 그룹이 2개 이상일때
+
+```rust
+use leptos::prelude::*;
+
+#[derive(Clone, Debug, PartialEq)]
+struct CheckOption {
+    id: &'static str,
+    label: &'static str,
+    checked: bool,
+}
+
+#[component]
+pub fn TwoCheckboxGroupsExample() -> impl IntoView {
+    // 그룹 1: 알림 설정
+    let notifications = RwSignal::new(vec![
+        CheckOption { id: "email", label: "이메일 알림", checked: true },
+        CheckOption { id: "push", label: "푸시 알림", checked: false },
+        CheckOption { id: "sms", label: "SMS 알림", checked: false },
+    ]);
+
+    // 그룹 2: 관심 분야
+    let interests = RwSignal::new(vec![
+        CheckOption { id: "rust", label: "Rust", checked: true },
+        CheckOption { id: "leptos", label: "Leptos", checked: true },
+        CheckOption { id: "wasm", label: "WebAssembly", checked: false },
+    ]);
+
+    // 선택된 라벨 목록을 파생하는 헬퍼 클로저
+    let selected_notifications = move || {
+        notifications
+            .get()
+            .into_iter()
+            .filter(|item| item.checked)
+            .map(|item| item.label)
+            .collect::<Vec<_>>()
+    };
+
+    let selected_interests = move || {
+        interests
+            .get()
+            .into_iter()
+            .filter(|item| item.checked)
+            .map(|item| item.label)
+            .collect::<Vec<_>>()
+    };
+
+    view! {
+        <div class="groups">
+            <fieldset>
+                <legend>"그룹 1: 알림 설정"</legend>
+                <For
+                    each=move || notifications.get()
+                    key=|item| item.id
+                    children=move |item| {
+                        let id = item.id;
+                        let is_checked = Signal::derive(move || {
+                            notifications
+                                .get()
+                                .into_iter()
+                                .find(|x| x.id == id)
+                                .map(|x| x.checked)
+                                .unwrap_or(false)
+                        });
+
+                        view! {
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    prop:checked=is_checked
+                                    on:change=move |ev| {
+                                        let next_val = event_target_checked(&ev);
+                                        notifications.update(|list| {
+                                            if let Some(target) = list.iter_mut().find(|x| x.id == id) {
+                                                target.checked = next_val;
+                                            }
+                                        });
+                                    }
+                                />
+                                {item.label}
+                            </label>
+                        }
+                    }
+                />
+            </fieldset>
+
+            <fieldset>
+                <legend>"그룹 2: 관심 분야"</legend>
+                <For
+                    each=move || interests.get()
+                    key=|item| item.id
+                    children=move |item| {
+                        let id = item.id;
+                        let is_checked = Signal::derive(move || {
+                            interests
+                                .get()
+                                .into_iter()
+                                .find(|x| x.id == id)
+                                .map(|x| x.checked)
+                                .unwrap_or(false)
+                        });
+
+                        view! {
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    prop:checked=is_checked
+                                    on:change=move |ev| {
+                                        let next_val = event_target_checked(&ev);
+                                        interests.update(|list| {
+                                            if let Some(target) = list.iter_mut().find(|x| x.id == id) {
+                                                target.checked = next_val;
+                                            }
+                                        });
+                                    }
+                                />
+                                {item.label}
+                            </label>
+                        }
+                    }
+                />
+            </fieldset>
+        </div>
+
+        <p>"선택된 알림: " {move || selected_notifications().join(", ")}</p>
+        <p>"선택된 관심 분야: " {move || selected_interests().join(", ")}</p>
+    }
+}
+```
+
+---
+
+### `<select multiple>`
+
+```rust
+use leptos::prelude::*;
+use wasm_bindgen::JsCast;
+use web_sys::HtmlSelectElement;
+
+#[component]
+pub fn MultiSelectExample() -> impl IntoView {
+    let options = vec![
+        ("rust", "Rust"),
+        ("leptos", "Leptos"),
+        ("wasm", "WebAssembly"),
+        ("actix", "Actix Web"),
+    ];
+
+    // 선택된 value 목록을 보관하는 시그널
+    let selected = RwSignal::new(vec!["rust".to_string(), "leptos".to_string()]);
+
+    let on_change = move |ev| {
+        let select = event_target::<HtmlSelectElement>(&ev);
+        let html_options = select.selected_options();
+        let mut next = Vec::with_capacity(html_options.length() as usize);
+
+        for i in 0..html_options.length() {
+            if let Some(el) = html_options.item(i)
+                && let Ok(opt) = el.dyn_into::<web_sys::HtmlOptionElement>()
+            {
+                next.push(opt.value());
+            }
+        }
+
+        selected.set(next);
+    };
+
+    view! {
+        <label for="tech-stack">"관심 기술 스택 (Ctrl/Cmd 또는 Shift로 다중 선택)"</label>
+        <br />
+        <select
+            id="tech-stack"
+            multiple=true
+            size=4
+            on:change=on_change
+        >
+            {options
+                .into_iter()
+                .map(|(val, label)| {
+                    let is_selected = move || selected.get().iter().any(|v| v == val);
+                    view! {
+                        <option value=val prop:selected=is_selected>
+                            {label}
+                        </option>
+                    }
+                })
+                .collect::<Vec<_>>()}
+        </select>
+
+        <p>"선택된 항목: " {move || selected.get().join(", ")}</p>
+        <button on:click=move |_| selected.set(Vec::new())>
+            "선택 해제"
+        </button>
+    }
+}
+```
+
+---
+
 ## 결과
 
 - Preferences
