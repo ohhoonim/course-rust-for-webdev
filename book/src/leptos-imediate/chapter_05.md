@@ -12,12 +12,17 @@
 
 - URL 경로를 이용한 Routtes, Route 컴포넌트 구성 
   - "/": HomePage
+    - 대시보드로 이동하는 button 이 있다.(use_navigate())
   - "/about": AboutPage
   - "/users": UserListPage
+    - User 목록을 보여주고 목록을 클릭하면 상세정보를 보여준다.
   - "/users/:id": UserDetailPage
+    - `:id` 는 `use_params_map()`를 사용하여 가져온다. 
+    - 목록으로 돌아가는 back 링크가 있다. (`<A />` 사용)
   - "/dashbord": DashbordLayout
     - "": DashboardHome
-    - "settings": DashboardSettings
+    - "/settings": DashboardSettings
+      - Dashboard의 하위 메뉴이다.
   - 경로없음: NotFoundPage
 - `<A>`를 사용한 `<NavBar/>` 컴포넌트 
 
@@ -94,6 +99,85 @@ nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 a { color: #1f6feb; text-decoration: none; }
 nav a, aside a { padding: 8px 10px; border-radius: 6px; background: #e5e7eb; color: #111827; }
 a[aria-current="page"] { background: #1f6feb; color: white; }
+/* dashbord */
+panel { background: white; border: 1px solid #d9dee8; border-radius: 8px; padding: 18px; margin: 14px 0; }
+.dashboard { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; gap: 18px; }
+.dashboard-body { border-left: 1px solid #e5e7eb; padding-left: 18px; }
+aside { display: grid; align-content: start; gap: 8px; }
+```
+
+### Pages
+
+```rust
+
+#[component]
+pub fn DashboardSettings() -> impl IntoView {
+    view! {
+        <h2>Dashboard Settings</h2>
+    }
+}
+#[component]
+pub fn DashboardHome() -> impl IntoView {
+    view! {
+        <h2>Dashboard Home</h2>
+    }
+}
+#[component]
+pub fn DashboardLayout() -> impl IntoView {
+    view! {
+        <section class="panel dashboard">
+            <aside>
+                <h2>"Dashboard"</h2>
+                <A href="/dashboard" exact=true>"Overview"</A>
+                <A href="/dashboard/settings">"Settings"</A>
+            </aside>
+            <div class="dashboard-body">
+                <Outlet/>
+            </div>
+        </section>
+    }
+}
+#[component]
+pub fn UserDetailPage() -> impl IntoView {
+    view! {
+        <h2>User Detail page</h2>
+    }
+}
+
+#[component]
+pub fn UserListPage() -> impl IntoView {
+    view! {
+        <h2>User List Page</h2>
+    }
+}
+
+#[component]
+pub fn ContactPage() -> impl IntoView {
+    view! {
+        <h2>Contact page</h2>
+    }
+}
+
+#[component]
+pub fn AboutPage() -> impl IntoView {
+    view! {
+        <h2>About page</h2>
+    }
+}
+
+#[component]
+pub fn HomePage() -> impl IntoView {
+    view! {
+        <h2>Home page</h2>
+    }
+}
+
+#[component]
+pub fn NotFoundPage() -> impl IntoView {
+    view! {
+        <h2>Not Found</h2>
+    }
+}
 ```
 
 ---
