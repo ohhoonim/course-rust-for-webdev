@@ -20,18 +20,10 @@
 
 ```css
 /* style */
-.app {
-  min-height: 100vh;
-  padding: 1px 0;
-}
-.light {
-  background: #f8fafc;
-  color: #17202a;
-}
-.dark {
-  background: #111827;
-  color: #e5e7eb;
-}
+.app { min-height: 100vh; padding: 1px 0; }
+.light { background: #f8fafc; color: #17202a; }
+.dark { background: #111827; color: #e5e7eb; }
+button { background: #1f6feb; color: white; cursor: pointer; border-color: #1f6feb; margin: 3px; }
 ```
 
 ```rust
@@ -145,10 +137,75 @@ fn GlobalStateCounter() -> impl IntoView {
 
 ### Context 사용 주의사항 
 
-- 같은 타입 충돌 (덮어쓰기): Context는 변수명이 아니라 Rust 타입(TypeId)을 키로 삼아 탐색한다.  중간 하위 컴포넌트에서 동일한 타입으로 provide_context를 한 번 더 호출하면, 그 아래 자손들은 가장 가까운 상위 부모의 값을 받게 된다. (그래서 String이나 i32 같은 원시 타입을 그대로 넣기보다 struct Theme(...)처럼 뉴타입 패턴으로 감싸는 것이 안전하다.)
+- 같은 타입 충돌 (덮어쓰기): <u>Context는 변수명이 아니라 Rust 타입(TypeId)을 키로 삼아 탐색한다.</u>  중간 하위 컴포넌트에서 동일한 타입으로 provide_context를 한 번 더 호출하면, 그 아래 자손들은 가장 가까운 상위 부모의 값을 받게 된다. (그래서 String이나 i32 같은 원시 타입을 그대로 넣기보다 struct Theme(...)처럼 뉴타입 패턴으로 감싸는 것이 안전하다.)
 - 호출 순서 (같은 컴포넌트 내): 부모 컴포넌트 안에서 provide_context(...)를 실행한 이후에 자식 컴포넌트가 생성·마운트되어야 정상적으로 값을 물려받는다.
 - 비동기 콜백·타이머 내부 주의: use_context / expect_context는 컴포넌트가 처음 실행되는 동기적 컨텍스트에 호출해 변수로 받아둔 뒤 클로저 안으로 캡처해 써야 한다. set_timeout이나 spawn_local 콜백 내부에서 직접 호출하면 컨텍스트를 잃어 찾지 못할 수 있다.
 
+---
+
+### For 컴포넌트가 동작하지 않을때
+
+`<For>`는 **keyed diffing**을 합니다. `key`가 같으면 기존 행을 그대로 재사용하고 `children`을 다시 실행하지 않습니다.
+
+```rust
+<For each=move || carts.get()
+    key=|item| item.id   // qty가 바뀌어도 key는 그대로
+    ...
+/>
+```
+
+`carts` 신호는 갱신되지만, `For` 입장에서는 key `1`이 여전히 key `1`이므로 기존 `<li>`를 그대로 둡니다. 그리고 `children`에 전달된 `item`은 그 시점의 **복사본**이라서, 나중에 `qty`가 바뀌어도 화면에는 반영되지 않습니다.
+
+
+#### 방법 1: key에 변경되는 값 포함
+
+가장 간단한 방법입니다.
+
+```rust
+<For each=move || carts.get()
+    key=|item| (item.id, item.qty)
+    children=move |item| {
+        view! {
+            <li>{item.name}-{item.price}-{item.qty}</li>
+        }
+    }
+/>
+```
+
+`qty`가 바뀌면 key가 `(1, 1)` → `(1, 2)`로 바뀌므로, 기존 행을 제거하고 새로 렌더링합니다. 다만 DOM을 새로 만들기 때문에 포커스나 내부 상태가 초기화될 수 있습니다.
+
+#### 방법 2: key는 `id`로 유지하고, 값은 반응형으로 읽기 (권장)
+
+key는 안정적인 `id`로 두고, 실제 표시 값은 `carts` 신호에서 반응형으로 읽습니다.
+
+```rust
+<For each=move || carts.get()
+    key=|item| item.id
+    children=move |item| {
+        let id = item.id;
+
+        view! {
+            <li>
+                {item.name}-{item.price}-
+                {move || {
+                    carts.with(|items| {
+                        items.iter()
+                            .find(|item| item.id == id)
+                            .map(|item| item.qty)
+                            .unwrap_or(0)
+                    })
+                }}
+            </li>
+        }
+    }
+/>
+```
+
+이렇게 하면:
+- `For`는 `id` 기준으로 행을 재사용하고
+- `qty`를 표시하는 클로저만 `carts` 변화를 추적해서 갱신합니다.
+
+즉, **key에 qty를 넣는 방법**은 간단하지만 행을 다시 만들고, **key를 id로 유지하는 방법**은 DOM을 재사용하면서 반응형 값만 갱신하는 방식입니다.
 
 ---
 
