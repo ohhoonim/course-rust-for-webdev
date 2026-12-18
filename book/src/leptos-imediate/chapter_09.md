@@ -8,13 +8,44 @@ Transitions, Keyframes 등 css의 animation 요소를 동적 스타일링할 수
 
 ## 상황
 
-- 특정 영역을 서서히 나타났다 사라졌다를 조작하는 토글버튼을 포함한 FadeInOut with deferred removal 컴포넌트
 - 좌측에서 Navigation 목록이 나타나게 하는 SlideDrawer 컴포넌트
 
 ## 힌트
 
-- style은 `b10-animation/style.css` 파일을 참고하십시오. 
-- CSS에 익숙하지 않다면 결과 코드 분석 위주로 진행하십시오. 
+```css
+.panel { background: white; border: 1px solid #d9dee8; border-radius: 8px; padding: 18px; margin: 14px 0; position: relative; overflow: hidden; }
+button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #1f6feb; background: #1f6feb; color: white; cursor: pointer; margin: 3px; }
+.overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.36); transition: opacity 0.3s ease; z-index: 2; }
+.drawer { position: fixed; top: 0; bottom: 0; left: 0; width: min(320px, 80vw); background: white; color: #17202a; padding: 24px; box-shadow: 12px 0 30px rgba(0, 0, 0, 0.18); transition: transform 0.3s ease; z-index: 3; }
+``` 
+
+- style:transform=move || if open.get() { "translateX(0)" } else { "translateX(-110%)" }
+
+```rust
+#[component]
+pub fn SlideDrawer() -> impl IntoView {
+    let open = RwSignal::new(false);
+
+    view! {
+        <section class="panel drawer-demo">
+            <h2>"SlideDrawer"</h2>
+            <button>"Open drawer"</button>
+            <div class="overlay"
+                style:opacity=move || if open.get() { "1" } else { "0" }
+                style:pointer-events=move || if open.get() { "auto" } else { "none" }
+                on:click=move |_| open.set(false)
+            ></div>
+            <aside class="drawer" 
+                style:transform="translateX(-110%)"
+            >
+                <h3>"Navigation"</h3>
+                <p>"Transform transitions are GPU-friendly and predictable."</p>
+                <button>"Close"</button>
+            </aside>
+        </section>
+    }
+}
+```
 
 ---
 
