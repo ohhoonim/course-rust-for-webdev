@@ -17,14 +17,73 @@
 
 ```css
 // 컴포넌트는 다음의 wrapper 클래스를 적용하시오.
-.panel {
-  background: color-mix(in srgb, currentColor 4%, transparent);
-  border: 1px solid #94a3b8;
-  border-radius: 8px;
-  padding: 18px;
-  margin: 14px 0;
+:root { --primary: #2563eb; }
+main { max-width: 940px; margin: 0 auto; padding: 32px 16px; }
+.panel { background: color-mix(in srgb, currentColor 4%, transparent); border: 1px solid #94a3b8; border-radius: 8px; padding: 18px; margin: 14px 0; }
+.row, .tabs, .swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+input, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #94a3b8; }
+button { background: #e5e7eb; color: #111827; cursor: pointer; }
+button.active, .tabs button.active { background: var(--primary); color: white; border-color: var(--primary);
 }
 ```
+
+
+### tabbar
+
+```rust
+
+#[derive(Clone, Copy, PartialEq)]
+enum Tab {
+    Tokens,
+    Components,
+    Layout,
+}
+
+
+#[component]
+pub fn TabBar() -> impl IntoView {
+    let active = RwSignal::new(Tab::Tokens);
+
+    view! {
+        <section class="panel">
+            <h2>"class:active"</h2>
+            <div class="tabs">
+                <button>"Tokens"</button>
+                <button>"Components"</button>
+                <button>"Layout"</button>
+            </div>
+            <p>{move || match active.get() {
+                Tab::Tokens => "디자인 토큰은 일관된 UI를 구현합니다.",
+                Tab::Components => "컴포넌트 클래스는 작고 예측 가능한 상태로 유지됩니다.",
+                Tab::Layout => "레이아웃 클래스는 구조와 장식을 분리합니다.",
+            }}</p> 
+        </section>
+    }
+}
+```
+
+### Motion Card
+
+```rust
+// opacity(1, 0.35), 
+// transform(translateY(0), translate(16px)), 
+// color(var(--primary), #64748b)
+#[component]
+pub fn MotionCard() -> impl IntoView {
+    let visible = RwSignal::new(true);
+    view! {
+        <section class="panel">
+            <h2>"Reactive style attributes"</h2>
+            <button>"Toggle card"</button>
+            <div class="motion-card">
+                "Opacity, transform, and color are all driven by signals."
+            </div>
+        </section>
+    }
+}
+
+```
+
 ---
 
 ### 동적 클래스
