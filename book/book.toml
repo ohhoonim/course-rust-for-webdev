@@ -7,7 +7,13 @@ language = "ko"
 default-theme="rust"
 no-section-label=true
 git-repository-url = "https://github.com/ohhoonim/course-rust-for-webdev.git"
+additional-js = ["mermaid.min.js", "mermaid-init.js"]
 
 [output.html.fold]
 enable = true
 level = 0 
+
+[preprocessor]
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
