@@ -50,6 +50,7 @@
     - [Animation](./leptos-imediate/chapter_09.md)
     - [Testing](./leptos-imediate/chapter_10.md)
     - [WASM performance](./leptos-imediate/chapter_11.md)
+        - [(부록)Nginx에 배포하기](./leptos-imediate/chapter_11_1.md)
     - [i18n과 Accessibility](./leptos-imediate/chapter_12.md)
     - [JS Interop](./leptos-imediate/chapter_13.md)
     - [Deploying CSR App(github page)](./leptos-imediate/chapter_14.md)
