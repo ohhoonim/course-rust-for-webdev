@@ -35,6 +35,76 @@ js-sys = "0.3.107"
 
 ---
 
+### javascript에서의 클립보드 복사 예제
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>클립보드 복사 예제</title>
+</head>
+<body>
+  <input id="myInput" type="text" placeholder="복사할 내용을 입력하세요" />
+  <button id="copyBtn" type="button">복사</button>
+  <p id="status"></p>
+
+  <script>
+    const input = document.getElementById("myInput");
+    const button = document.getElementById("copyBtn");
+    const status = document.getElementById("status");
+
+    button.addEventListener("click", async () => {
+      const text = input.value;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "클립보드에 복사되었습니다: " + text;
+      } catch (err) {
+        console.error("복사 실패:", err);
+        status.textContent = "복사에 실패했습니다.";
+      }
+    });
+  </script>
+</body>
+</html>
+
+---
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>클립보드 복사 예제</title>
+</head>
+<body>
+  <input id="myInput" type="text" placeholder="복사할 내용을 입력하세요" />
+  <button id="copyBtn" type="button">복사</button>
+  <p id="status"></p>
+
+  <script>
+    const input = document.getElementById("myInput");
+    const button = document.getElementById("copyBtn");
+    const status = document.getElementById("status");
+
+    button.addEventListener("click", async () => {
+      const text = input.value;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "클립보드에 복사되었습니다: " + text;
+      } catch (err) {
+        console.error("복사 실패:", err);
+        status.textContent = "복사에 실패했습니다.";
+      }
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+
 ### `wasm-bindgen`, `web-sys`, `js-sys`를 함께 사용하는 예제
 
 아래 시나리오에서는 다음 세 가지를 한 번에 다룹니다.
