@@ -1,0 +1,846 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug executable 'rust-beginner'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=rust-beginner", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'rust-beginner'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=rust-beginner", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'borrow_references'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=borrow_references",
+          "--package=rust-beginner"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'borrow_references'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=borrow_references",
+          "--package=rust-beginner"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'collections'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=collections", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'collections'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=collections", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'control_flow'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=control_flow", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'control_flow'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=control_flow", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'data_type'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=data_type", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'data_type'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=data_type", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'enums'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=enums", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'enums'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=enums", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'functions'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=functions", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'functions'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=functions", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'option_result'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=option_result", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'option_result'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=option_result", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'ownership'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=ownership", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'ownership'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=ownership", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'structs'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=structs", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'structs'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=structs", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'trait_generic'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=trait_generic", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'trait_generic'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--example=trait_generic", "--package=rust-beginner"]
+      }
+    },
+    {
+      "name": "Debug example 'variable_mutable'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--example=variable_mutable", "--package=rust-beginner"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'variable_mutable'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=variable_mutable",
+          "--package=rust-beginner"
+        ]
+      }
+    },
+    {
+      "name": "Debug executable 'a02-rust-intermediate'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--bin=a02-rust-intermediate",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'a02-rust-intermediate'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--bin=a02-rust-intermediate",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'error_handling'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=error_handling",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'error_handling'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=error_handling",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'file_io_paths'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=file_io_paths",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'file_io_paths'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=file_io_paths",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'iterators_closures'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=iterators_closures",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'iterators_closures'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=iterators_closures",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'lifetimes'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=lifetimes",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'lifetimes'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=lifetimes",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'project_organization'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=project_organization",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'project_organization'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=project_organization",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'serde_json'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=serde_json",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'serde_json'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=serde_json",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'smart_pointers'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=smart_pointers",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'smart_pointers'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=smart_pointers",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug example 'trait_advanced'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--example=trait_advanced",
+          "--package=a02-rust-intermediate"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in example 'trait_advanced'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--example=trait_advanced",
+          "--package=a02-rust-intermediate"
+        ]
+      }
+    },
+    {
+      "name": "Debug executable 'b01-intro'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b01-intro", "--package=b01-intro"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b01-intro'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b01-intro", "--package=b01-intro"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b02_components'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b02-components"]
+      }
+    },
+    {
+      "name": "Debug executable 'b02-components'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b02-components", "--package=b02-components"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b02-components'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b02-components", "--package=b02-components"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b03_reactivity'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b03-reactivity"]
+      }
+    },
+    {
+      "name": "Debug executable 'b03-reactivity'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b03-reactivity", "--package=b03-reactivity"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b03-reactivity'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b03-reactivity", "--package=b03-reactivity"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b04_control_flow'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b04-control-flow"]
+      }
+    },
+    {
+      "name": "Debug executable 'b04-control-flow'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b04-control-flow", "--package=b04-control-flow"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b04-control-flow'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b04-control-flow", "--package=b04-control-flow"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b05_form_event'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b05-form-event"]
+      }
+    },
+    {
+      "name": "Debug executable 'b05-form-event'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b05-form-event", "--package=b05-form-event"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b05-form-event'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b05-form-event", "--package=b05-form-event"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b06_routing'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b06-routing"]
+      }
+    },
+    {
+      "name": "Debug executable 'b06-routing'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b06-routing", "--package=b06-routing"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b06-routing'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b06-routing", "--package=b06-routing"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b07_async_resource'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b07-async-resource"]
+      }
+    },
+    {
+      "name": "Debug executable 'b07-async-resource'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--bin=b07-async-resource",
+          "--package=b07-async-resource"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b07-async-resource'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--bin=b07-async-resource",
+          "--package=b07-async-resource"
+        ]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b08_state_management'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b08-state-management"]
+      }
+    },
+    {
+      "name": "Debug executable 'b08-state-management'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--bin=b08-state-management",
+          "--package=b08-state-management"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b08-state-management'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--bin=b08-state-management",
+          "--package=b08-state-management"
+        ]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b09_styling'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b09-styling"]
+      }
+    },
+    {
+      "name": "Debug executable 'b09-styling'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b09-styling", "--package=b09-styling"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b09-styling'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b09-styling", "--package=b09-styling"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b10_animation'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b10-animation"]
+      }
+    },
+    {
+      "name": "Debug executable 'b10-animation'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b10-animation", "--package=b10-animation"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b10-animation'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b10-animation", "--package=b10-animation"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b11_testing'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b11-testing"]
+      }
+    },
+    {
+      "name": "Debug executable 'b11-testing'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b11-testing", "--package=b11-testing"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b11-testing'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b11-testing", "--package=b11-testing"]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b12_wasm_performance'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b12-wasm-performance"]
+      }
+    },
+    {
+      "name": "Debug executable 'b12-wasm-performance'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--bin=b12-wasm-performance",
+          "--package=b12-wasm-performance"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b12-wasm-performance'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--bin=b12-wasm-performance",
+          "--package=b12-wasm-performance"
+        ]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b13_i18n_accessiblility'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b13-i18n-accessiblility"]
+      }
+    },
+    {
+      "name": "Debug executable 'b13-i18n-accessiblility'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "run",
+          "--bin=b13-i18n-accessiblility",
+          "--package=b13-i18n-accessiblility"
+        ]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b13-i18n-accessiblility'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": [
+          "test",
+          "--bin=b13-i18n-accessiblility",
+          "--package=b13-i18n-accessiblility"
+        ]
+      }
+    },
+    {
+      "name": "Debug unit tests in library 'b14_js_interop'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--package=b14-js-interop"]
+      }
+    },
+    {
+      "name": "Debug executable 'b14-js-interop'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=b14-js-interop", "--package=b14-js-interop"]
+      },
+      "args": []
+    },
+    {
+      "name": "Debug unit tests in executable 'b14-js-interop'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=b14-js-interop", "--package=b14-js-interop"]
+      }
+    },
+    {
+      "name": "Debug executable 'c01-intro'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=c01-intro", "--package=c01-intro"]
+      },
+      "args": [],
+      "env": {
+        "AXUM_PORT": "4011"
+      }
+    },
+    {
+      "name": "Debug unit tests in executable 'c01-intro'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--bin=c01-intro", "--package=c01-intro"]
+      },
+      "env": {
+        "AXUM_PORT": "4011"
+      }
+    }
+  ]
+}
