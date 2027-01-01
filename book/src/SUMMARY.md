@@ -56,15 +56,10 @@
     - [Deploying CSR App(github page)](./leptos-imediate/chapter_14.md)
 
 - [Axum 1부 시작하기](./axum-beginers/part_intro.md)
-    - [Quick start](./axum-beginers/chapter_01.md)
-    - [HTTP](./axum-beginers/chapter_02.md)
-    - [Handler](./axum-beginers/chapter_03.md)
-    - [Routing](./axum-beginers/chapter_04.md)
-    - [Extractor](./axum-beginers/chapter_05.md)
-    - [Response](./axum-beginers/chapter_06.md)
-    - [Shared State](./axum-beginers/chapter_07.md)
-    - [Error Handling](./axum-beginers/chapter_08.md)
-    - [Validation and Custom Extractor](./axum-beginers/chapter_09.md)
-
+    - [Rust 복습](./axum-beginers/chapter_01.md)
+    - [Quick start](./axum-beginers/chapter_02.md)
+    - [Routing과 Handler](./axum-beginers/chapter_03.md)
+    - [Extractors와 URL 해석](./axum-beginers/chapter_04.md)
+    - [JSON과 Dto](./axum-beginers/chapter_05.md)
 
 - [Axum 2부 활용하기](./axum-imediate/part_intro.md)

@@ -4,6 +4,7 @@
   // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
   "version": "0.2.0",
   "configurations": [
+    
     {
       "name": "Debug executable 'rust-beginner'",
       "type": "lldb",
@@ -841,6 +842,54 @@
       "env": {
         "AXUM_PORT": "4011"
       }
-    }
+    },
+    {
+      "name": "Debug executable 'c02-quick-start'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=c02-quick-start", "--package=c02-quick-start"]
+      },
+      "args": [],
+      "env": {
+        "AXUM_PORT": "4012"
+      }
+    },
+    {
+      "name": "Debug executable 'c03-routing-handler'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=c03-routing-handler", "--package=c03-routing-handler"]
+      },
+      "args": [],
+      "env": {
+        "AXUM_PORT": "4013"
+      }
+    },
+    {
+      "name": "Debug executable 'c04-extractors'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=c04-extractors", "--package=c04-extractors"]
+      },
+      "args": [],
+      "env": {
+        "AXUM_PORT": "4014"
+      }
+    },
+    {
+      "name": "Debug executable 'c05-response-json-dto'",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["run", "--bin=c05-response-json-dto", "--package=c05-response-json-dto"]
+      },
+      "args": [],
+      "env": {
+        "AXUM_PORT": "4015"
+      }
+    },
   ]
 }

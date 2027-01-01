@@ -1,0 +1,15 @@
+@baseUrl = http://127.0.0.1:4013
+
+### Todo 생성 (POST /todos)
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+  "title": "axum 라우터 정리"
+}
+
+### 전체 목록 조회 (GET /todos)
+GET {{baseUrl}}/todos
+
+### 단건 조회 - 고정 ID 테스트 (GET /todos/1)
+GET {{baseUrl}}/todos/2

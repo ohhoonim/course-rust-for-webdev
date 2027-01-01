@@ -1,1 +1,0 @@
-# Validation and Custom Extractor
