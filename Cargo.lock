@@ -316,10 +316,48 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 
 [[package]]
-name = "c01-intro"
+name = "c01-rust-recap"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
+name = "c02-quick-start"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "dotenvy",
+ "serde",
+ "tokio",
+]
+
+[[package]]
+name = "c03-routing-handler"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "dotenvy",
+ "tokio",
+]
+
+[[package]]
+name = "c04-extractors"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "dotenvy",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "c05-response-json-dto"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "dotenvy",
  "serde",
  "serde_json",
  "tokio",
@@ -487,6 +525,12 @@ dependencies = [
  "quote",
  "syn 3.0.9",
 ]
+
+[[package]]
+name = "dotenvy"
+version = "0.15.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
 
 [[package]]
 name = "drain_filter_polyfill"
@@ -874,9 +918,9 @@ dependencies = [
 
 [[package]]
 name = "hyper-util"
-version = "0.1.22"
+version = "0.1.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
+checksum = "3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
 dependencies = [
  "bytes",
  "http",
